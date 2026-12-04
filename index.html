@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8eee9">
+  <title>Для самой любимой мамы ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{--cream:#fbf5ef;--pink:#e8b9b4;--rose:#b76f78;--wine:#754b50;--gold:#c7a46a;--ink:#46383a}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--cream);color:var(--ink);font-family:Manrope, sans-serif;overflow-x:hidden}
+    button{font:inherit}
+    .grain{position:fixed;inset:0;pointer-events:none;z-index:5;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E")}
+    .petals{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:2}
+    .petal{position:absolute;top:-30px;width:13px;height:18px;border-radius:90% 0 90% 0;background:linear-gradient(135deg,#f6d8d1,#d9959b);opacity:.7;animation:fall linear infinite}
+    @keyframes fall{to{transform:translate3d(80px,110vh,0) rotate(620deg)}}
+    .hero{min-height:100svh;display:grid;place-items:center;text-align:center;padding:80px 22px;position:relative;background:radial-gradient(ellipse at 50% 40%,#fffaf5 0,#f8eee9 55%,#f1dfd9 100%)}
+    .hero:before,.hero:after{content:"";position:absolute;width:min(34vw,360px);height:min(34vw,360px);border:1px solid #d8b88b66;border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%);animation:pulse 7s ease-in-out infinite}
+    .hero:after{width:min(43vw,460px);height:min(43vw,460px);animation-delay:1.2s}
+    @keyframes pulse{50%{transform:translate(-50%,-50%) scale(1.08);opacity:.35}}
+    .hero-inner{position:relative;z-index:3;max-width:760px}
+    .eyebrow{letter-spacing:.28em;text-transform:uppercase;font-size:10px;color:var(--gold);font-weight:600}
+    h1,h2,.script{font-family:"Cormorant Garamond",serif;font-weight:500}
+    h1{font-size:clamp(54px,10vw,112px);line-height:.9;margin:28px 0 20px;color:var(--wine)}
+    h1 em{font-weight:400;color:#c98f91}
+    .hero p{font-size:14px;letter-spacing:.04em;color:#876f6c;max-width:440px;margin:0 auto 34px;line-height:1.9}
+    .button{border:1px solid var(--gold);background:var(--wine);color:#fff8f1;border-radius:999px;padding:15px 28px;letter-spacing:.08em;font-size:11px;text-transform:uppercase;cursor:pointer;transition:.3s;box-shadow:0 10px 30px #754b5022}
+    .button:hover{transform:translateY(-3px);background:#8c5a60;box-shadow:0 15px 35px #754b5033}
+    .scroll{position:absolute;bottom:25px;left:50%;transform:translateX(-50%);font-size:9px;letter-spacing:.2em;color:#a78b83}
+    section{padding:105px 22px;position:relative}
+    .section-inner{max-width:1000px;margin:auto}
+    .center{text-align:center}
+    .section-kicker{font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--gold)}
+    h2{font-size:clamp(42px,6vw,68px);line-height:1;margin:15px 0 18px;color:var(--wine)}
+    .intro{max-width:570px;margin:0 auto;color:#846f6c;font-size:14px;line-height:1.9}
+    .gallery{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:18px;margin-top:55px;align-items:center}
+    .photo{padding:9px;background:#fff;box-shadow:0 14px 38px #684a3b18;transform:rotate(-2deg);transition:.5s;cursor:pointer}
+    .photo:nth-child(2){transform:rotate(2deg) translateY(-22px)}
+    .photo:nth-child(3){transform:rotate(-1deg)}
+    .photo:hover{transform:translateY(-9px) rotate(0) scale(1.025);z-index:1}
+    .photo img{width:100%;height:330px;object-fit:cover;display:block;filter:saturate(.88)}
+    .photo:nth-child(2) img{height:390px}
+    .photo:nth-child(3) img{object-position:center 25%}
+    .caption{font-family:"Cormorant Garamond",serif;text-align:center;padding:12px 3px 4px;color:#98777a;font-size:19px}
+    .memory{background:#f2e3dd}
+    .memory-card{max-width:760px;margin:45px auto 0;background:#fffaf5;padding:clamp(28px,6vw,60px);text-align:center;box-shadow:0 20px 60px #684a3b12;position:relative}
+    .memory-card:before{content:"✦";position:absolute;top:17px;left:22px;color:var(--gold)}
+    .memory-card p{font-family:"Cormorant Garamond",serif;font-size:clamp(23px,3vw,31px);line-height:1.55;color:#76565a;margin:0}
+    .memory-card .sign{font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-top:25px}
+    .surprise{background:linear-gradient(145deg,#70494f,#98666a);color:#fff8f1;text-align:center;overflow:hidden}
+    .surprise h2{color:#fff5ee}
+    .surprise .section-kicker{color:#e5c99c}
+    .age{font-family:"Cormorant Garamond",serif;font-size:clamp(130px,26vw,250px);line-height:.8;color:#e9cda0;text-shadow:0 10px 40px #2c141533;margin:30px 0 25px;position:relative}
+    .age:after{content:"✧";font-size:45px;position:absolute;top:-12px;margin-left:12px;color:#fff4df;animation:twinkle 2s infinite}
+    @keyframes twinkle{50%{opacity:.3;transform:scale(.7) rotate(30deg)}}
+    .surprise p{max-width:530px;margin:0 auto 28px;line-height:1.9;color:#f4dfd9;font-size:14px}
+    .surprise .button{background:#f6e8d8;color:#754b50;border:0}
+    .letter{background:#fbf5ef;text-align:center}
+    .envelope-wrap{margin:40px auto 0;max-width:470px}
+    .envelope{height:245px;position:relative;background:#e8c9bd;border-radius:4px;box-shadow:0 20px 50px #70494f20;cursor:pointer;transition:.5s;display:grid;place-items:center;overflow:hidden}
+    .envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,transparent 49.5%,#d8aea5 50%) left/50% 100% no-repeat,linear-gradient(225deg,transparent 49.5%,#d8aea5 50%) right/50% 100% no-repeat;opacity:.9}
+    .flap{position:absolute;top:0;left:0;width:100%;height:58%;background:#f0d7cc;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s;z-index:2}
+    .seal{position:absolute;z-index:3;top:43%;left:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:#a65f68;color:#fff4e8;display:grid;place-items:center;font-size:22px;box-shadow:0 4px 12px #754b5033;transition:.4s}
+    .envelope-label{z-index:1;font-family:"Cormorant Garamond",serif;font-size:28px;color:#83575b;margin-top:90px}
+    .envelope.open .flap{transform:rotateX(180deg)}
+    .envelope.open .seal{opacity:0;transform:translate(-50%,-50%) scale(.3)}
+    .letter-note{display:none;background:#fffaf5;padding:35px 30px;margin-top:18px;box-shadow:0 12px 35px #70494f12;text-align:left;animation:rise .7s ease}
+    .letter-note.show{display:block}
+    @keyframes rise{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}
+    .letter-note p{font-family:"Cormorant Garamond",serif;font-size:22px;line-height:1.55;color:#76565a;margin:0 0 15px}
+    .letter-note .from{text-align:right;font-size:18px;color:var(--gold)}
+    footer{padding:50px 20px;text-align:center;color:#a58a83;font-size:10px;letter-spacing:.18em}
+    .heart{color:#c77d82;font-size:18px}
+    .lightbox{position:fixed;inset:0;background:#24191be8;z-index:10;display:none;place-items:center;padding:25px}
+    .lightbox.show{display:grid}
+    .lightbox img{max-width:min(90vw,850px);max-height:85vh;object-fit:contain;box-shadow:0 20px 70px #0006}
+    .close{position:absolute;top:20px;right:25px;background:none;border:0;color:white;font-size:35px;cursor:pointer}
+    .confetti{position:fixed;top:-20px;width:9px;height:13px;z-index:20;pointer-events:none;animation:confettiFall 3.8s linear forwards}
+    @keyframes confettiFall{to{transform:translateY(110vh) rotate(900deg);opacity:.8}}
+    @media(max-width:700px){section{padding:78px 18px}.gallery{grid-template-columns:1fr 1fr;gap:12px}.photo img{height:230px}.photo:nth-child(2) img{height:270px}.photo:nth-child(3){display:none}.hero:before{width:75vw;height:75vw}.hero:after{width:88vw;height:88vw}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+  <div class="grain"></div><div class="petals" id="petals"></div>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow">маленький сюрприз для самого дорогого человека</div>
+      <h1>Для тебя,<br><em>мама</em></h1>
+      <p>Есть люди, рядом с которыми даже обычные дни становятся теплее. Этот маленький мир — сегодня только для тебя.</p>
+      <button class="button" onclick="document.querySelector('#memories').scrollIntoView({behavior:'smooth'})">Открыть подарок&nbsp; ♡</button>
+    </div>
+    <div class="scroll">ЛИСТАЙ НИЖЕ&nbsp; ↓</div>
+  </header>
+
+  <section id="memories">
+    <div class="section-inner center">
+      <div class="section-kicker">самые тёплые мгновения</div>
+      <h2>Ты — моё вдохновение</h2>
+      <p class="intro">В каждом снимке — частичка твоего света. Пусть таких счастливых мгновений впереди будет бесконечно много.</p>
+      <div class="gallery">
+        <div class="photo" onclick="openPhoto(1)"><img src="assets/photo-1.jpg" alt="Мама среди белых цветов"><div class="caption">Нежность</div></div>
+        <div class="photo" onclick="openPhoto(2)"><img src="assets/photo-2.jpg" alt="Мама с букетом ромашек"><div class="caption">Тепло души</div></div>
+        <div class="photo" onclick="openPhoto(3)"><img src="assets/photo-3.jpg" alt="Улыбка мамы"><div class="caption">Улыбка</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="memory">
+    <div class="section-inner center">
+      <div class="section-kicker">если бы можно было пожелать одно</div>
+      <h2>Пусть жизнь цветёт</h2>
+      <p class="intro">Как этот сад на фотографиях — красиво, спокойно и каждый год по-новому.</p>
+      <div class="memory-card">
+        <p>«Мама, пусть в твоей жизни будет как можно больше поводов улыбаться, сил на всё задуманное, душевного спокойствия и людей, рядом с которыми тебе так же тепло, как нам рядом с тобой».</p>
+        <div class="sign">С любовью ♡</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="surprise">
+    <div class="section-inner">
+      <div class="section-kicker">сегодня твой особенный день</div>
+      <h2>53 — прекрасный повод</h2>
+      <div class="age">53</div>
+      <p>Пусть впереди будет ещё много удивительных историй, путешествий, цветов, уютных вечеров и счастливых дней. Ты заслуживаешь самого доброго!</p>
+      <button class="button" onclick="celebrate()">Нажми для праздничного салюта ✨</button>
+    </div>
+  </section>
+
+  <section class="letter">
+    <div class="section-inner">
+      <div class="section-kicker">самое главное — внутри</div>
+      <h2>Письмо для мамы</h2>
+      <p class="intro">Здесь спрятаны слова, которые хочется сказать не только сегодня.</p>
+      <div class="envelope-wrap">
+        <div class="envelope" id="envelope" onclick="openLetter()">
+          <div class="flap"></div><div class="seal">♡</div><div class="envelope-label">Открыть письмо</div>
+        </div>
+        <div class="letter-note" id="letterNote">
+          <p>Мама, с днём рождения! Спасибо тебе за заботу, терпение, доброту и за то, что ты всегда остаёшься моим родным человеком. Желаю тебе крепкого здоровья, радости в каждом дне, исполнения желаний и побольше счастливых моментов. Пусть всё хорошее возвращается к тебе вдвойне. Я очень тебя люблю!</p>
+          <p class="from">Твой ребёнок&nbsp; ♡</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>СДЕЛАНО С ЛЮБОВЬЮ ДЛЯ МАМЫ <span class="heart">♥</span></footer>
+  <div class="lightbox" id="lightbox" onclick="closePhoto()"><button class="close" aria-label="Закрыть" onclick="closePhoto()">×</button><img id="largePhoto" src="" alt="Фотография мамы"></div>
+
+  <script>
+    const petalBox=document.getElementById('petals');
+    for(let i=0;i<22;i++){const p=document.createElement('i');p.className='petal';p.style.left=Math.random()*100+'%';p.style.animationDuration=(9+Math.random()*13)+'s';p.style.animationDelay=(-Math.random()*18)+'s';p.style.transform='scale('+(0.5+Math.random()*.9)+')';petalBox.appendChild(p)}
+    function openLetter(){document.getElementById('envelope').classList.add('open');setTimeout(()=>document.getElementById('letterNote').classList.add('show'),350)}
+    function openPhoto(n){document.getElementById('largePhoto').src=`assets/photo-${n}.jpg`;document.getElementById('lightbox').classList.add('show')}
+    function closePhoto(){document.getElementById('lightbox').classList.remove('show')}
+    function celebrate(){for(let i=0;i<130;i++){const c=document.createElement('i');c.className='confetti';c.style.left=Math.random()*100+'vw';c.style.background=['#e9cda0','#f4c8c8','#fff0df','#c77d82','#d9a7a0'][Math.floor(Math.random()*5)];c.style.animationDelay=Math.random()*.8+'s';c.style.animationDuration=(2.7+Math.random()*2)+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),5200)}}
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')closePhoto()});
+  </script>
+</body>
+</html>
